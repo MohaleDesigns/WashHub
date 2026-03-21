@@ -1,4 +1,9 @@
+"use client";
+
+import { useState } from "react";
+
 export default function Home() {
+  const [activeTab, setActiveTab] = useState<"everyday laundry" | "blankets" | "ironing">("everyday laundry");
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
@@ -89,120 +94,347 @@ export default function Home() {
               Simple, Transparent Pricing
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Choose the basket size that fits your needs. No hidden fees.
+              Choose the service that fits your needs. No hidden fees.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Small Basket */}
-            <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
-                🧺
-              </div>
-              <h3 className="text-xl font-bold">Small Basket</h3>
-              <p className="mt-2 text-sm text-muted">
-                Perfect for singles or a quick refresh
-              </p>
-              <div className="mt-6">
-                <span className="text-4xl font-bold">R100</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm text-muted">
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  Wash & fold
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  Fresh detergent included
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  24-hour turnaround
-                </li>
-              </ul>
-              <a
-                href="#contact"
-                className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
-              >
-                Get Started
-              </a>
-            </div>
-
-            {/* Medium Basket */}
-            <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
-                🧺
-              </div>
-              <h3 className="text-xl font-bold">Medium Basket</h3>
-              <p className="mt-2 text-sm text-muted">
-                Great for couples or weekly loads
-              </p>
-              <div className="mt-6">
-                <span className="text-4xl font-bold">R200</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm text-muted">
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  Wash & fold
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  Fresh detergent included
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  24-hour turnaround
-                </li>
-              </ul>
-              <a
-                href="#contact"
-                className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
-              >
-                Get Started
-              </a>
-            </div>
-
-            {/* Large Basket */}
-            <div className="group relative rounded-2xl border-2 border-accent bg-white p-8 shadow-xl shadow-accent/10 sm:col-span-2 lg:col-span-1">
-              <div className="absolute -top-3 right-6 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">
-                BEST VALUE
-              </div>
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
-                🧺
-              </div>
-              <h3 className="text-xl font-bold">Large Basket</h3>
-              <p className="mt-2 text-sm text-muted">
-                Ideal for families or big loads
-              </p>
-              <div className="mt-6">
-                <span className="text-4xl font-bold">R300</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm text-muted">
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  Wash & fold
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  Fresh detergent included
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckIcon />
-                  24-hour turnaround
-                </li>
-                <li className="flex items-center gap-2 font-semibold text-accent">
-                  <CheckIcon />
-                  Free ironing included
-                </li>
-              </ul>
-              <a
-                href="#contact"
-                className="mt-8 block w-full rounded-full bg-accent py-3 text-center text-sm font-semibold text-white transition hover:bg-accent-dark"
-              >
-                Get Started
-              </a>
+          {/* Tabs */}
+          <div className="mt-10 flex justify-center">
+            <div className="inline-flex rounded-full border border-gray-200 bg-white p-1">
+              {(["everyday laundry", "blankets", "ironing"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`rounded-full px-6 py-2.5 text-sm font-semibold capitalize transition ${
+                    activeTab === tab
+                      ? "bg-accent text-white shadow-sm"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
             </div>
           </div>
+
+          {/* Everyday Laundry Tab */}
+          {activeTab === "everyday laundry" && (
+            <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  🧺
+                </div>
+                <h3 className="text-xl font-bold">Small Basket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Perfect for singles or a quick refresh
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R100</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Wash & fold
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Fresh detergent included
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  Get Started
+                </a>
+              </div>
+
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  🧺
+                </div>
+                <h3 className="text-xl font-bold">Medium Basket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Great for couples or weekly loads
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R200</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Wash & fold
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Fresh detergent included
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  Get Started
+                </a>
+              </div>
+
+              <div className="group relative rounded-2xl border-2 border-accent bg-white p-8 shadow-xl shadow-accent/10 sm:col-span-2 lg:col-span-1">
+                <div className="absolute -top-3 right-6 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">
+                  BEST VALUE
+                </div>
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  🧺
+                </div>
+                <h3 className="text-xl font-bold">Large Basket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Ideal for families or big loads
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R300</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Wash & fold
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Fresh detergent included
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                  <li className="flex items-center gap-2 font-semibold text-accent">
+                    <CheckIcon />
+                    Free ironing included
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full bg-accent py-3 text-center text-sm font-semibold text-white transition hover:bg-accent-dark"
+                >
+                  Get Started
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* Blankets Tab */}
+          {activeTab === "blankets" && (
+            <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  🛏️
+                </div>
+                <h3 className="text-xl font-bold">1-Ply Blanket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Light blankets and throws
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R60</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Deep wash
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Fresh detergent included
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  Get Started
+                </a>
+              </div>
+
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  🛏️
+                </div>
+                <h3 className="text-xl font-bold">2-Ply Blanket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Standard double-layer blankets
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R120</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Deep wash
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Fresh detergent included
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  Get Started
+                </a>
+              </div>
+
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  🛏️
+                </div>
+                <h3 className="text-xl font-bold">3-Ply Blanket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Heavy-duty triple-layer blankets
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R180</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Deep wash
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Fresh detergent included
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full bg-accent py-3 text-center text-sm font-semibold text-white transition hover:bg-accent-dark"
+                >
+                  Get Started
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* Ironing Tab */}
+          {activeTab === "ironing" && (
+            <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  👔
+                </div>
+                <h3 className="text-xl font-bold">Small Basket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  A few items that need pressing
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R100</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Professional ironing
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Neatly folded
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  Get Started
+                </a>
+              </div>
+
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  👔
+                </div>
+                <h3 className="text-xl font-bold">Medium Basket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  A standard load of ironing
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R170</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Professional ironing
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Neatly folded
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full border border-gray-200 py-3 text-center text-sm font-semibold transition hover:border-accent hover:bg-accent hover:text-white"
+                >
+                  Get Started
+                </a>
+              </div>
+
+              <div className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition hover:border-accent hover:shadow-xl hover:shadow-accent/5">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent-light text-2xl">
+                  👔
+                </div>
+                <h3 className="text-xl font-bold">Large Basket</h3>
+                <p className="mt-2 text-sm text-muted">
+                  Full family ironing load
+                </p>
+                <div className="mt-6">
+                  <span className="text-4xl font-bold">R270</span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-muted">
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Professional ironing
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    Neatly folded
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckIcon />
+                    24-hour turnaround
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-8 block w-full rounded-full bg-accent py-3 text-center text-sm font-semibold text-white transition hover:bg-accent-dark"
+                >
+                  Get Started
+                </a>
+              </div>
+            </div>
+          )}
 
           {/* Pick-up & Drop-off Banner */}
           <div
@@ -411,12 +643,6 @@ export default function Home() {
               >
                 074 409 0536
               </a>
-              <a
-                href="mailto:sanele@gmail.com"
-                className="mt-1 block text-sm text-muted hover:text-accent"
-              >
-                sanele@gmail.com
-              </a>
             </div>
 
             {/* Address */}
@@ -443,12 +669,6 @@ export default function Home() {
                 className="mt-2 block text-accent hover:underline"
               >
                 065 150 1751
-              </a>
-              <a
-                href="mailto:ntombi@gmail.com"
-                className="mt-1 block text-sm text-muted hover:text-accent"
-              >
-                ntombi@gmail.com
               </a>
             </div>
           </div>
